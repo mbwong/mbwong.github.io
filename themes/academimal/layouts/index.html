@@ -8,7 +8,7 @@
 {{ $scratch := newScratch }}
 {{ $scratch.Set "pubcnt" 0 }}
 
-{{ with .Site.Data.publications }}
+{{ with hugo.Data.publications }}
 <hr>
 <h2 id="publications">Publications</h2>
 {{ range . }}
@@ -19,7 +19,7 @@
 {{ end }}
 {{ end }}
 
-{{ with .Site.Data.working_papers }}
+{{ with hugo.Data.working_papers }}
 <hr>
 <h2 id="workingpapers">Working Papers</h2>
 {{ range . }}
@@ -31,7 +31,7 @@
 {{ end }}
 
 {{ $wipCount := 0 }}
-{{ range .Site.Data.work_in_progress }}
+{{ range hugo.Data.work_in_progress }}
 {{ range .works }}
 {{ $wipCount = add $wipCount 1 }}
 {{ end }}
@@ -39,7 +39,7 @@
 {{ if gt $wipCount 0 }}
 <hr>
 <h2 id="workinprogress">Work in Progress</h2>
-{{ range .Site.Data.work_in_progress }}
+{{ range hugo.Data.work_in_progress }}
 {{ range .works }}
 {{ partial "publication.html" (dict "context" . "pid" ($scratch.Get "pubcnt")) }}
 {{ $scratch.Add "pubcnt" 1 }}
