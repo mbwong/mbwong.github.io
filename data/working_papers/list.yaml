@@ -6,18 +6,6 @@ works:
   abstract: >
         How does public housing allocation affect private rents and supply across quality segments? Motivated by patterns in Hong Kong’s rental market, we develop a tractable two-quality housing assignment model with rationed public housing, endogenous construction, and costly conversion of existing dwellings. With imperfect targeting, more generous public housing shifts private demand toward low quality. When new construction is high quality and conversion is sufficiently costly, low-quality private rents rise while high-quality rents fall. In a calibration to Hong Kong, raising public rents or converting public flats to private rental benefits low-quality private renters, but subsidy losses outweigh these gains: expected renter utility falls in every income group when fiscal proceeds are not redistributed.
 
-- title: "Promise and Perils of Redeemable Money: Evidence from a Barter Platform"
-  pdflink: "/pdf/Bunz.pdf"
-  note: "Last Updated: September 2026"
-  book: "Revise and resubmit, Economic Journal"
-  links:
-    - url: "/pdf/Bunz_appendix.pdf"
-      text: "Online Appendix"
-    - url: "https://www.acrc.hku.hk/Case/Detail/2204"
-      text: "Teaching case"
-  abstract: >
-        Many digital currencies are backed by promises of redemption. What happens when the promise is broken? This paper answers with transaction-level microdata and three unanticipated policy changes on a Toronto barter platform that operated a redeemable digital token. When the platform restricted and then halted redemption, token acceptance and token-mediated trade fell while the token’s posted price stayed at par. The first breach also reduced barter and cut entry of new regular users by two-thirds, as aggrieved users withdrew from the platform. The later halt of all remaining redemption, announced as a pause, provoked no comparable backlash. Before the crises, a five-fold expansion of the token supply had raised trade by 57 percent, entirely through token-mediated exchange, confirming that the token functioned as money. A search-theoretic model of redeemable money with reference-dependent participation organizes these patterns.
-
 - title: "Domestic Outsourcing and Young-worker Entry into the Formal Sector"
   pdflink: "/pdf/outsourcing.pdf"
   coauthors: "Mayara Felix"

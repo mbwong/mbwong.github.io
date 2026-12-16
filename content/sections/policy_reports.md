@@ -1,3 +1,5 @@
+[Family Support in Hong Kong: Progress and Priorities, 2022-2026](/pdf/Family_Support_Hong_Kong.pdf) (HKFEI research report, 2026-12-4, with Dawn Chan)
+
 [Events Capital in Waiting](/pdf/Events_Capital_in_Waiting.pdf) (HKFEI research report, 2026-11-8, with Jarvis Wan)
 
 [Anchoring Talent in the Northern Metropolis: Four Policy Proposals to Help Young Households Put Down Roots in Hong Kong's New Economic Engine](/pdf/Anchoring_Talent_NM.pdf) (HKFEI research report, 2026-7-12, with Alex Ngau)
