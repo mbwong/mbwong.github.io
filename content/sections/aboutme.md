@@ -1,6 +1,6 @@
 I work as an assistant professor in management and strategy at [HKU Business School](https://www.hkubs.hku.hk/), with a joint appointment in economics, and a courtesy appointment at [HKU School of Governance and Policy](https://sgp.hku.hk). 
 
-My research focuses on labor markets, firm organization, housing policy, artificial intelligence, and payment systems. 
+My research focuses on labor markets, firm organization, housing policy, and payment systems. 
 
 I am the founding director of [Hong Kong Future Economy Institute](https://hkfei.org.hk/) (HKFEI), an independent public-policy think tank dedicated to evidence-based policy innovation in Hong Kong. I serve on the Housing Authority Subsidised Housing Committee.
 
