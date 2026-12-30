@@ -1,0 +1,93 @@
+name: sync hkfei publications
+
+on:
+  schedule:
+    # Every Friday at 5:00 PM HKT (09:00 UTC)
+    - cron: '0 9 * * 5'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Crawl and check without committing or deploying'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-hkfei
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v6
+        with:
+          ref: source
+          submodules: true
+          fetch-depth: 0
+
+      - name: Install system dependencies (Chrome, LibreOffice, CJK fonts, PyYAML)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libreoffice-writer \
+            fonts-noto-cjk \
+            fonts-noto-cjk-extra \
+            fonts-liberation \
+            python3-yaml
+          if ! command -v google-chrome >/dev/null 2>&1 && ! command -v chromium-browser >/dev/null 2>&1; then
+            wget -q -O /tmp/chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+            sudo apt-get install -y /tmp/chrome.deb
+            rm -f /tmp/chrome.deb
+          fi
+          fc-cache -fv >/dev/null
+
+      - name: Run HKFEI website sync
+        id: sync
+        run: |
+          EXTRA_ARGS=()
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            EXTRA_ARGS+=(--dry-run)
+          fi
+          python3 .github/scripts/sync_hkfei.py --manifest /tmp/touched_files.txt "${EXTRA_ARGS[@]}"
+
+      - name: Commit and push updates to source
+        if: steps.sync.outputs.changed == 'true' && inputs.dry_run != true
+        env:
+          COMMIT_MSG: ${{ steps.sync.outputs.commit_message }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          while IFS= read -r file; do
+            [ -n "$file" ] && git add -- "$file"
+          done < /tmp/touched_files.txt
+          git status --short
+          git commit -m "$COMMIT_MSG"
+          git pull --rebase origin source
+          git push origin HEAD:source
+
+      - name: Setup Hugo
+        if: steps.sync.outputs.changed == 'true' && inputs.dry_run != true
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: 'latest'
+
+      - name: Build site
+        if: steps.sync.outputs.changed == 'true' && inputs.dry_run != true
+        run: |
+          hugo --minify
+          if [ -f CNAME ]; then
+            cp CNAME ./docs/CNAME
+          fi
+
+      - name: Deploy to gh-pages
+        if: steps.sync.outputs.changed == 'true' && inputs.dry_run != true
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./docs
+          cname: mbwong.com
