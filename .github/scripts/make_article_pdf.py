@@ -257,6 +257,10 @@ def build_html(post, cpt):
   }}
   h2 strong {{ font-weight: 700; }}
   p {{ margin: 0 0 10px 0; }}
+  figure {{ margin: 14px 0; break-inside: avoid; page-break-inside: avoid; }}
+  img {{ max-width: 100%; height: auto; display: block; margin: 0 auto; }}
+  table {{ width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 9.8pt; line-height: 1.45; }}
+  th, td {{ border: 1px solid #bbb; padding: 4px 8px; text-align: center; }}
   .notes {{ margin-top: 26px; border-top: 1px solid #bbb; padding-top: 10px; }}
   .notes h3 {{ color: {ACCENT}; font-size: 11.5pt; margin: 0 0 6px 0; }}
   .notes ol {{ margin: 0; padding-left: 18px; }}
